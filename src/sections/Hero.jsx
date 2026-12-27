@@ -385,10 +385,10 @@ function Hero({ onNavigate }) {
                     Get Started
                   </BtnPrimary>
                   <BtnGhost
-                    href="/projects"
+                    href="/products"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate?.('projects');
+                      onNavigate?.('products');
                     }}
                   >
                     View Our Works

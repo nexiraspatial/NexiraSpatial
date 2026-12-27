@@ -12,6 +12,7 @@ import { Services, Stats, Process, Industries } from './sections/Services.jsx';
 import { Tech, Testimonials, CTA } from './sections/Cases.jsx';
 import { AlliancesPage } from './sections/Alliances.jsx';
 import { ProjectsPage } from './sections/Projects.jsx';
+import { OngoingProjectsPage } from './sections/OngoingProjects.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,15 +62,16 @@ function Cursor() {
   );
 }
 
-// Map the URL path to a view so /alliance and /projects can be linked and bookmarked
+// Map the URL path to a view so /alliance, /products and /projects can be linked and bookmarked
 const viewFromPath = () => {
   const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
   if (path === '/alliance' || path === '/alliances') return 'alliances';
-  if (path === '/projects' || path === '/products') return 'projects';
+  if (path === '/products' || path === '/product') return 'products';
+  if (path === '/projects' || path === '/project') return 'projects';
   return 'home';
 };
 
-const VIEW_PATHS = { home: '/', alliances: '/alliance', projects: '/projects' };
+const VIEW_PATHS = { home: '/', alliances: '/alliance', products: '/products', projects: '/projects' };
 
 function App() {
   const [view, setView] = useState(viewFromPath);
@@ -159,8 +161,10 @@ function App() {
             <Testimonials />
             <CTA />
           </div>
+        ) : view === 'products' ? (
+          <ProjectsPage key="products-view" onBack={() => navigate('home')} />
         ) : view === 'projects' ? (
-          <ProjectsPage key="projects-view" onBack={() => navigate('home')} />
+          <OngoingProjectsPage key="projects-view" onBack={() => navigate('home')} />
         ) : (
           <AlliancesPage key="alliances-view" onBack={() => navigate('home')} />
         )}

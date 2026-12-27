@@ -60,8 +60,8 @@ function BtnGhost({ children, href = '#', as: Tag = 'a', ...rest }) {
 }
 
 /* ── NAV ── */
-const NAV_LINKS = ['about', 'services', 'process', 'industries', 'products', 'blog', 'alliances'];
-const TRACKED_SECTIONS = [...NAV_LINKS, 'tech', 'why-choose-us', 'contact'];
+const NAV_LINKS = ['services', 'process', 'products', 'industries', 'projects', 'blog', 'alliances'];
+const TRACKED_SECTIONS = [...NAV_LINKS, 'about', 'tech', 'why-choose-us', 'contact'];
 
 const SECTION_LABELS = {
   'about': 'About Us',
@@ -69,6 +69,7 @@ const SECTION_LABELS = {
   'process': 'Our Process',
   'industries': 'Industries',
   'products': 'Our Works',
+  'projects': 'Our Projects',
   'tech': 'Tech Stack',
   'why-choose-us': 'Why Nexira',
   'blog': 'Field Notes',
@@ -77,8 +78,12 @@ const SECTION_LABELS = {
 };
 
 // Nav links that open a separate page instead of scrolling to a home section
-const PAGE_LINKS = { products: { view: 'projects', href: '/projects' }, alliances: { view: 'alliances', href: '/alliance' } };
-const PAGE_LABELS = { projects: 'products', alliances: 'alliances' };
+const PAGE_LINKS = {
+  products: { view: 'products', href: '/products' },
+  projects: { view: 'projects', href: '/projects' },
+  alliances: { view: 'alliances', href: '/alliance' },
+};
+const PAGE_LABELS = { products: 'products', projects: 'projects', alliances: 'alliances' };
 
 function Nav({ onPageChange, currentView }) {
   const [scrolled, setScrolled] = useState(false);
@@ -187,7 +192,7 @@ function Nav({ onPageChange, currentView }) {
           animate={{
             opacity: 1,
             y: 0,
-            maxWidth: scrolled ? '1100px' : '1280px',
+            maxWidth: scrolled ? '1240px' : '1360px',
             backgroundColor: scrolled ? 'rgba(4,16,12,0.55)' : 'rgba(0,0,0,0)',
             backdropFilter: scrolled ? 'blur(48px) saturate(320%) brightness(1.08)' : 'blur(0px)',
             borderColor: scrolled ? 'rgba(46,232,180,0.28)' : 'rgba(229,231,235,0)',
@@ -351,7 +356,8 @@ function Footer({ onNavigate }) {
           <h6>Company</h6>
           <ul>
             <li><a href="#about" onClick={(e) => { e.preventDefault(); const el = document.getElementById('about'); if (el) window.lenis?.scrollTo(el); }}>About</a></li>
-            <li><a href="/projects" onClick={(e) => { e.preventDefault(); onNavigate?.('projects'); }}>Products</a></li>
+            <li><a href="/products" onClick={(e) => { e.preventDefault(); onNavigate?.('products'); }}>Products</a></li>
+            <li><a href="/projects" onClick={(e) => { e.preventDefault(); onNavigate?.('projects'); }}>Projects</a></li>
             <li><a href="#" onClick={(e) => e.preventDefault()}>Field Notes</a></li>
             <li><a href="#contact" onClick={(e) => { e.preventDefault(); const el = document.getElementById('contact'); if (el) window.lenis?.scrollTo(el); }}>Careers</a></li>
           </ul>

@@ -129,12 +129,6 @@ export function ProjectsPage({ onBack }) {
                                     </div>
                                     <div className="project-frame-shot">
                                         <img src={project.photo} alt={`${project.name} screenshot`} loading={i === 0 ? 'eager' : 'lazy'} />
-                                        <span className="project-frame-cta">
-                                            Open live platform
-                                            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                                <path d="M6 14L14 6M7 6h7v7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        </span>
                                     </div>
                                 </a>
 

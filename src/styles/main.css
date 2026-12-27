@@ -514,11 +514,11 @@ section {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: clamp(14px, 1.6vw, 24px);
   flex-wrap: nowrap;
   font-family: var(--font-mono);
-  font-size: 14px;
-  letter-spacing: 0.12em;
+  font-size: clamp(12px, 0.92vw, 13.5px);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -544,13 +544,13 @@ section {
 
 .nav-cta {
   white-space: nowrap;
-  padding: 10px 20px;
+  padding: 9px 18px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(46, 232, 180, 0.35);
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 14px;
-  letter-spacing: 0.14em;
+  font-size: clamp(12px, 0.92vw, 13.5px);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text);
   white-space: nowrap;
@@ -5429,32 +5429,6 @@ footer {
   display: block;
 }
 
-.project-frame-cta {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #04100c;
-  background: var(--accent);
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
-}
-
-.project-frame:hover .project-frame-cta,
-.project-frame:focus-visible .project-frame-cta {
-  opacity: 1;
-  transform: none;
-}
-
 /* Info bar */
 .project-info-bar {
   display: grid;
@@ -5637,7 +5611,6 @@ footer {
   .projects-head,
   .projects-rail,
   .project-frame-bar,
-  .project-frame-cta,
   .project-num,
   .project-meta { display: none; }
 
@@ -5729,4 +5702,343 @@ footer {
   .alliance-name { font-size: 20px; }
   .alliance-location { font-size: 10px; margin-bottom: 16px; }
   .alliance-desc p { font-size: 14px; line-height: 1.65; }
+}
+
+/* ============================================================
+   ONGOING PROJECTS PAGE (/projects) — matches Alliances scale
+   ============================================================ */
+.ongoing-page {
+  overflow: clip;
+  padding-block: clamp(68px, 8vh, 92px) clamp(56px, 8vh, 92px);
+}
+
+.ongoing-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1460px;
+  margin-inline: auto;
+}
+
+.ongoing-head {
+  gap: 12px;
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.ongoing-title {
+  font-size: clamp(24px, 2.75vw, 38px) !important;
+  line-height: 1.12;
+  max-width: 34ch;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.ongoing-lede {
+  font-size: clamp(14px, 1vw, 15.5px);
+  line-height: 1.6;
+  max-width: 72ch;
+}
+
+.ongoing-list {
+  gap: clamp(28px, 4vh, 44px);
+}
+
+.ongoing-card {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  align-items: stretch;
+}
+
+.ongoing-card.is-flipped {
+  grid-template-columns: 1fr 1.65fr;
+}
+
+.ongoing-card.is-flipped .ongoing-media {
+  order: 2;
+}
+
+.ongoing-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  align-self: center;
+  background: #04070c;
+  overflow: hidden;
+}
+
+.ongoing-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.ongoing-card:hover .ongoing-media img {
+  transform: scale(1.02);
+}
+
+.ongoing-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 65%, rgba(3, 5, 8, 0.45) 100%);
+  pointer-events: none;
+}
+
+.ongoing-body {
+  padding: clamp(22px, 2.4vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.ongoing-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ongoing-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.ongoing-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(46, 232, 180, 0.35);
+  background: rgba(46, 232, 180, 0.08);
+  white-space: nowrap;
+}
+
+.ongoing-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: project-live 2s ease-in-out infinite;
+}
+
+.ongoing-name {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(19px, 1.8vw, 25px);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.ongoing-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ongoing-tag-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ongoing-tag-sep {
+  color: rgba(46, 232, 180, 0.4);
+}
+
+.ongoing-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--text-2);
+}
+
+/* Hide rail on narrower desktop so it never overlaps card edges */
+@media (max-width: 1580px) {
+  .ongoing-page .projects-rail {
+    display: none;
+  }
+}
+
+/* Stack media above text on tablets and smaller (matches Alliances) */
+@media (max-width: 1100px) {
+  .ongoing-card,
+  .ongoing-card.is-flipped {
+    grid-template-columns: 1fr;
+  }
+
+  .ongoing-card.is-flipped .ongoing-media {
+    order: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .ongoing-page {
+    padding-top: 72px;
+    padding-bottom: 64px;
+  }
+
+  .ongoing-head {
+    margin-bottom: 32px;
+  }
+
+  .ongoing-title {
+    font-size: clamp(24px, 6.8vw, 34px) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .ongoing-card {
+    border-radius: var(--r-lg);
+  }
+
+  .ongoing-body {
+    padding: 20px;
+  }
+
+  .ongoing-top {
+    margin-bottom: 12px;
+  }
+
+  .ongoing-num {
+    font-size: 24px;
+  }
+
+  .ongoing-status {
+    font-size: 9px;
+    padding: 4px 10px;
+  }
+
+  .ongoing-name {
+    font-size: 19px;
+  }
+
+  .ongoing-tags {
+    font-size: 9.5px;
+    margin-bottom: 12px;
+  }
+
+  .ongoing-desc {
+    font-size: 14px;
+    line-height: 1.62;
+  }
+}
+
+/* ============================================================
+   IT PARTNERS SUBSECTION (inside /alliance)
+   ============================================================ */
+.it-partners-section {
+  margin-top: clamp(64px, 9vh, 96px);
+  padding-top: clamp(48px, 7vh, 72px);
+  border-top: 1px solid var(--line-strong);
+}
+
+.it-partners-head {
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.it-partners-title {
+  font-size: clamp(28px, 4vw, 48px) !important;
+  margin: 0;
+}
+
+.it-partner-card {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.it-partner-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #041315;
+}
+
+/* Match the exact 4:3 minimum height of Academic Partnership cards */
+.it-partner-photo::before {
+  content: "";
+  display: block;
+  padding-top: 75%;
+}
+
+.it-partner-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.it-partner-card:hover .it-partner-photo img {
+  transform: scale(1.02);
+}
+
+.it-partner-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 65%, rgba(3, 5, 8, 0.45) 100%);
+  pointer-events: none;
+}
+
+.it-partner-link {
+  align-self: flex-start;
+  margin-top: 20px;
+}
+
+@media (max-width: 1100px) {
+  .it-partner-card {
+    grid-template-columns: 1fr;
+  }
+
+  .it-partner-photo {
+    height: auto;
+    aspect-ratio: 1902 / 890;
+  }
+
+  .it-partner-photo::before {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .it-partners-section {
+    margin-top: 48px;
+    padding-top: 40px;
+  }
+
+  .it-partners-title {
+    font-size: clamp(24px, 7.5vw, 34px) !important;
+  }
 }
